@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Onda Verde</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Detecta semáforos con la cámara, aprende su ciclo y aconseja la velocidad para llegar en verde.">
+<meta name="theme-color" content="#0b1210">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Onda Verde">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <section id="home" class="page">
+    <img src="icons/icon-192.png" alt="" width="96" height="96">
+    <h1>Onda Verde</h1>
+    <p id="summary" class="dim"></p>
+    <p id="engine" class="dim" role="status"></p>
+    <button id="download" hidden>Descargar detector</button>
+    <button id="start" class="primary">Empezar viaje</button>
+    <button id="demo">Ver demostración</button>
+    <p id="install" class="note" hidden>Para usarla a pantalla completa y conservar los datos: botón Compartir de Safari › <b>Añadir a pantalla de inicio</b>, y ábrela siempre desde ese icono.</p>
+  </section>
+
+  <section id="lights" class="page wide" hidden>
+    <div id="map"></div>
+    <div id="detail" class="card" hidden></div>
+  </section>
+
+  <section id="settings" class="page" hidden>
+    <h1>Ajustes</h1>
+    <div class="card">
+      <label>Límite general <select id="limit"></select></label>
+      <p class="dim">Nunca se recomienda superarlo. Si una calle tiene otro, tócala en el mapa de semáforos.</p>
+      <label>Avisos por voz <input type="checkbox" id="voice"></label>
+      <button id="testVoice">Probar voz</button>
+    </div>
+    <div class="card">
+      <label>Cámara <select id="camera"><option value="">Automática</option></select></label>
+      <p class="dim">Usa la principal (1x), ni el ultra gran angular ni el teleobjetivo. La lista aparece tras el primer viaje.</p>
+      <p id="scale" class="dim"></p>
+      <button id="resetScale">Reiniciar calibración</button>
+    </div>
+    <div class="card">
+      <button id="export">Guardar copia</button>
+      <button id="import">Unir una copia</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+      <button id="wipe" class="danger">Borrar todos los datos</button>
+      <p class="dim">Todo se guarda solo en este dispositivo. La copia contiene tus recorridos: compártela con cuidado. Sirve también para juntar lo aprendido en el iPhone y en el iPad.</p>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button data-page="home" aria-current="page">Conducir</button>
+  <button data-page="lights">Semáforos</button>
+  <button data-page="settings">Ajustes</button>
+</nav>
+
+<div id="drive" hidden>
+  <div id="panel">
+    <header><span id="seen"></span><span id="distance"></span></header>
+    <div id="advice" aria-live="off"><b id="big"></b><span id="caption"></span></div>
+    <div id="preview"><video id="video" playsinline muted></video><canvas id="overlay"></canvas><span id="diag"></span></div>
+    <footer><span><b id="speed">0</b> km/h</span><button id="stop">Terminar</button></footer>
+  </div>
+  <div id="driveMap"></div>
+</div>
+
+<dialog id="safety">
+  <h2>Antes de conducir</h2>
+  <ul>
+    <li>Coloca el dispositivo en un soporte fijo que no tape la visión, con la cámara mirando al frente.</li>
+    <li>Pulsa <b>Empezar viaje</b> antes de arrancar y no lo toques en marcha. Los avisos llegan por voz.</li>
+    <li>La velocidad es una previsión y puede fallar. Mandan siempre el semáforo real, la señalización y el tráfico.</li>
+  </ul>
+  <button id="accept" class="primary">Entendido</button>
+</dialog>
+<dialog id="message"><p id="messageText"></p><div class="row"><button id="messageNo" hidden>Cancelar</button><button id="messageYes" class="primary">Vale</button></div></dialog>
+</body>
+</html>
